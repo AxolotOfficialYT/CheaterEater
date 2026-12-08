@@ -14,6 +14,15 @@ No network access. No files are modified. Everything is written to
 > inspect. It reads game files, process memory and disk metadata (recycle bin,
 > USN journal, `$MFT`, Prefetch). Nothing is uploaded anywhere.
 
+## Download
+
+- **Website:** <https://mcheat.frisky.com.pl/> — the latest build is published there
+- **Source:** <https://github.com/AxolotOfficialYT/CheaterEater>
+
+The site is self-hosted on my own hardware, so uptime is best-effort: it can be
+down, slow or unreachable, and there are no guarantees. If it's unavailable, use
+the build produced by the repository's CI instead.
+
 ## Running
 
 Double-click `Run.bat`, or:
