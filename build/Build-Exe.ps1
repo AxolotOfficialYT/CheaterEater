@@ -131,6 +131,7 @@ $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine(@'
 using System;
 using System.IO;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -240,10 +241,12 @@ foreach ($e in $entries) {
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void RunInProcess(string mainScript, bool selfTest, string root)
     {
-        var iss = InitialSessionState.CreateDefault();
-        iss.ExecutionPolicy = Microsoft.PowerShell.ExecutionPolicy.Bypass;
+        // Run the script as an in-memory scriptblock: no child process, no
+        // execution-policy switch, and $PSScriptRoot-independent (the launcher
+        // exports CHEATEREATER_DIR for path resolution).
+        string scriptText = File.ReadAllText(mainScript);
 
-        using (Runspace runspace = RunspaceFactory.CreateRunspace(iss))
+        using (Runspace runspace = RunspaceFactory.CreateRunspace())
         {
             runspace.ThreadOptions = PSThreadOptions.UseCurrentThread;
             runspace.Open();
@@ -251,8 +254,8 @@ foreach ($e in $entries) {
             using (PowerShell ps = PowerShell.Create())
             {
                 ps.Runspace = runspace;
-                ps.AddCommand(mainScript);
-                if (selfTest) { ps.AddParameter("SelfTest"); }
+                ps.AddScript(scriptText);
+                if (selfTest) { ps.AddParameter("SelfTest", true); }
                 ps.Invoke();
 
                 if (ps.HadErrors)
