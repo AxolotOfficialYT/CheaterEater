@@ -144,24 +144,6 @@ includes the loader name, class count, junk ratio and sample class names.
 The overall risk is the highest single finding, not a sum — one confirmed cheat
 client is enough.
 
-## Code signing
-
-Release binaries can be signed through [SignPath Foundation](https://signpath.org/),
-which provides free code signing for open-source projects. The signing step in
-`.github/workflows/build.yml` is **inactive** until the project is approved and
-the following are added to the repository (Settings -> Secrets and variables ->
-Actions):
-
-| Kind | Name | Meaning |
-|---|---|---|
-| Variable | `SIGNPATH_ORGANIZATION_ID` | SignPath organization id |
-| Variable | `SIGNPATH_PROJECT_SLUG` | project slug (setting this is what turns signing on) |
-| Variable | `SIGNPATH_SIGNING_POLICY` | signing policy slug |
-| Variable | `SIGNPATH_ARTIFACT_CONFIG` | artifact configuration slug |
-| Secret | `SIGNPATH_API_TOKEN` | SignPath REST API token |
-
-With none of them set, CI builds an unsigned binary exactly as before.
-
 ## Known limits
 
 - **External cheats** (Vape, Entropy, DMA, hardware) do not inject into the JVM

@@ -6,10 +6,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-  actions: read
-
 jobs:
   build:
     runs-on: windows-latest
@@ -20,40 +16,6 @@ jobs:
       - name: Build CheaterEater.exe
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File build\Build-Exe.ps1
-
-      - name: Upload unsigned build
-        id: unsigned
-        uses: actions/upload-artifact@v4
-        with:
-          name: unsigned-CheaterEater
-          path: dist/CheaterEater.exe
-          if-no-files-found: error
-
-      # Inert until SignPath approves the project and these are configured.
-      # Repository variables: SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG,
-      #                       SIGNPATH_SIGNING_POLICY, SIGNPATH_ARTIFACT_CONFIG
-      # Repository secret:    SIGNPATH_API_TOKEN
-      # See "Code signing" in README.md.
-      - name: Sign with SignPath
-        if: ${{ vars.SIGNPATH_PROJECT_SLUG != '' }}
-        uses: signpath/github-action-submit-signing-request@v1
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY }}
-          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIG }}
-          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
-          output-artifact-directory: signed
-          wait-for-completion: true
-
-      - name: Use signed binary
-        if: ${{ vars.SIGNPATH_PROJECT_SLUG != '' }}
-        shell: powershell
-        run: |
-          if (-not (Test-Path signed\CheaterEater.exe)) { throw 'SignPath did not produce signed\CheaterEater.exe' }
-          Copy-Item signed\CheaterEater.exe dist\CheaterEater.exe -Force
-          Write-Host 'Using signed binary'
 
       - name: SHA-256
         shell: powershell
