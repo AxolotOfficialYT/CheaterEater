@@ -281,10 +281,12 @@
                            Margin="12,0,0,0" FontSize="12" Foreground="#667085"
                            Text="No scan yet"/>
 
-                <ComboBox x:Name="FilterBox" Grid.Column="2" Width="150">
+                <ComboBox x:Name="FilterBox" Grid.Column="2" Width="180">
                     <ComboBoxItem Content="All severities" IsSelected="True"/>
-                    <ComboBoxItem Content="Critical and High"/>
+                    <ComboBoxItem Content="Medium and worse"/>
+                    <ComboBoxItem Content="High and worse"/>
                     <ComboBoxItem Content="Critical only"/>
+                    <ComboBoxItem Content="Info only"/>
                 </ComboBox>
             </Grid>
 

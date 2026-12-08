@@ -288,10 +288,17 @@ $ExportBtn.add_Click({
 # ---------------------------------------------------------------- results
 function Test-FilterPass {
     param($f)
-    $idx = $FilterBox.SelectedIndex
-    if ($idx -eq 1) { return ($f.Severity -eq 'Critical' -or $f.Severity -eq 'High') }
-    if ($idx -eq 2) { return ($f.Severity -eq 'Critical') }
-    return $true
+    $rank = @{ 'Critical' = 3; 'High' = 2; 'Medium' = 1; 'Info' = 0 }
+    $sev = [string]$f.Severity
+    $r = 0
+    if ($rank.ContainsKey($sev)) { $r = $rank[$sev] }
+    switch ($FilterBox.SelectedIndex) {
+        1 { return ($r -ge 1) }   # medium and worse
+        2 { return ($r -ge 2) }   # high and worse
+        3 { return ($r -ge 3) }   # critical only
+        4 { return ($r -eq 0) }   # info only
+        default { return $true }
+    }
 }
 
 function Rebuild-Grid {
