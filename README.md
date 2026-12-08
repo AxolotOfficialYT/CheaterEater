@@ -1,6 +1,6 @@
 ﻿# CheaterEater
 
-By **Frisky** (Discord: `axolot_officialyt`) — originally built for the Wificraft.pl Minecraft server.
+By **Frisky** (Discord: `axolot_officialyt`).
 
 Free and open-source software under the [MIT license](LICENSE). Contributions welcome.
 

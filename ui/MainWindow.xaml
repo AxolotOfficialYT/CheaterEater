@@ -1,6 +1,6 @@
 ﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="CheaterEater - Wificraft.pl"
+        Title="CheaterEater"
         Height="780" Width="1200" MinHeight="620" MinWidth="1000"
         WindowStartupLocation="CenterScreen"
         Background="#F6F7F9"
@@ -174,7 +174,7 @@
                                    Foreground="{StaticResource Text}"/>
                         <TextBlock Text="Local artefact, process and memory review" FontSize="11"
                                    Foreground="{StaticResource Muted}"/>
-                        <TextBlock Text="by Frisky (Discord: axolot_officialyt) &amp; Opencode - made for Wificraft.pl"
+                        <TextBlock Text="by Frisky (Discord: axolot_officialyt) &amp; Opencode"
                                    FontSize="10" Foreground="#98A2B3"/>
                     </StackPanel>
                 </StackPanel>
