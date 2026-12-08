@@ -1,0 +1,17 @@
+# Build output
+dist/
+build/obj/
+*.exe
+*.ico
+*.manifest
+
+# Runtime logs
+*.log
+launcher.log
+
+# Editor / OS
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

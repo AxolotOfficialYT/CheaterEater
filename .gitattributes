@@ -1,0 +1,9 @@
+* text=auto
+
+*.ps1   text
+*.bat   text
+*.md    text
+*.xaml  text
+*.exe   binary
+*.ico   binary
+*.png   binary
